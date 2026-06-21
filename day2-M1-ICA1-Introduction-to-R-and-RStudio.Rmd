@@ -1,0 +1,240 @@
+---
+title: "Introduction to R/RStudio console"
+author: ''
+date: "Module 1 In-class Assignment 1"
+output: 
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float: true
+    df_print: paged
+    self_contained: no
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, 
+                      message = FALSE, 
+                      warning = FALSE,
+                      comment = NA)
+```
+
+# Introduction
+
+Today you will get introduced to the R/RStudio environment, specifically working in the Console window. The Console window will display executed code output and can also be used for quick code execution. However, any work done in the Console window will be lost once you exit RStudio. As such, copy and paste the answer from the console in the script after each question.
+
+# Console computation
+
+The console can be used as a calculator. 
+
+- addition: `+`
+- subtraction: `-`
+- division: `/`
+- multiplication: `*`
+- modulus: `%%`
+- integer division: `%/%`
+- raise to power: `^`
+
+**Evaluate the following expressions in the Console window**
+
+**1.** `3 + 4 * 0 - (100 / 3)`    
+[1] -30.33333
+**2.** `(4 + 6) * (2 ^ 6)`
+
+**3.** `1 / 0`
+
+**4.** `10 ^ 10 ^ 10 ^ 10`
+
+**5.** `0 / 0`
+
+**6.** `0.0000003 * 2`
+
+
+When you launch R/RStudio numerous functions are immediately available to you. 
+These include many of the mathematical and statistical operations you know.
+
+R function | Purpose
+---------- | ---------
+`abs` | absolute value
+`sin` | sine
+`cos` | cosine
+`tan` | tangent
+`log` | logarithm
+`exp` | exponential
+`mean`| arithmetic mean
+`median`| median
+`sd` | standard deviation
+
+**Evaluate the following expressions in the Console window.**
+
+**7.** absolute value of 7
+
+**8.** sine of 3.1415
+
+**9.** exponential 1  
+
+**10.** logarithm of 1, 6, 10 
+
+
+**What logarithm did you just take? Was it the natural log, base 10, base 2?**
+
+
+Type `?log` in the console. Another way to access help is to use `?<functionname>`. A question mark that precedes a function's name or built in data object will open the help. (Note: put `?log` in the console window).
+
+Type the following in the Console window.
+
+11. `?sd`
+12. `?mtcars`
+13. `?longley`
+
+**What are `mtcars` and `longley`?**
+
+
+The most important aspects of R's help resource will be the description and examples given. Examples are always at the end of the help reference. 
+**How many examples are given in the help of `sd`?**
+
+
+14. Run the example provided in the help for `sd` in the console.
+
+**Summarize what the following functions do:**
+
+**15.** `sqrt`
+
+**16.** `round`
+
+**17.** `floor`
+
+**18.** `ceiling`
+
+
+# Longley data
+
+## Examine the data
+
+You just found out about the `longley` dataset. Consider Longley's Economic Regression Data. This data set is built-in to R.
+That means it is available immediately once RStudio is launched.
+Type `longley` in your console to see the entire data set. The same data is given below.
+
+```{r echo=FALSE}
+longley
+```
+
+**Answer the following questions about the `longley` data set.**
+
+**1.** How many rows and columns does `longley` have? (Hint: check the nrow and ncol functions.)
+
+
+**2.** What is the difference between the first column of years and the column with the label Year?
+
+
+**3.**Type `head(longley)` in the Console window. What does this do? How about `tail(longley)`?
+
+
+## Summary statistics
+
+The data set `longley` is stored in R as a data frame. Each column is a vector of the same variable type. We will learn about these details later. For now, to access a specific vector use `longley$variable_name`, where `variable_name` is one of the variables in `longley`. For example,
+
+```{r}
+longley$GNP
+```
+
+```{r}
+longley$Year
+```
+
+give the GNP and Year vectors of data.
+
+**In your Console window get the following vectors.** Note: You need not include the output for the vectors in the script. Just write down the R code used for 4-6 below.
+
+**4.** Unemployed
+
+
+**5.** Population
+
+
+**6.** Employed
+
+
+**In your Console window compute the mean, median, and standard deviation for each of the vectors in 4 - 6. Type in your answers below.**
+Tip: You can press the up-arrow on your keyboard to cycle through previous inputs in the Console and use that for calculation.
+
+**7.** Unemployed mean, median, and standard deviation
+
+
+**8.** Population mean, median, and standard deviation
+
+
+**9.** Employed mean, median, and standard deviation
+
+
+**Compute the maximum and minimum for each of the vectors in 4 - 6.**
+
+**10.** Unemployed maximum and minumum
+
+
+**11.** Population maximum and minumum
+
+
+**12.** Employed maximum and minumum
+
+
+The `summary` function in R will give you many of these statistics. For example,
+
+```{r}
+summary(longley$GNP)
+```
+
+gives us the minimum, maximum, mean, and quartiles of the GNP vector of data.
+
+Use the `summary` function on two variables of your choice in `longley`. **Do you think it makes sense to use the `summary` function on the variable Year in `longley`?**
+
+
+## Employment investigation
+
+Suppose it is 1962. Two economists are discussing employment. Each makes the following claim.
+
+Economist A: Employment has never been higher in the past 15 years, we have seen a gradual increase from 1947 to 1962.
+
+Economist B: Employment has been range bound since 1947 and is at its lowest level since 1947.
+
+To make a simple plot use the function `plot`. Let's look at the variable Employed across time.
+
+```{r fig.width=9, fig.height=6}
+plot(x = longley$Year, y = longley$Employed)
+```
+
+**Is this the best way to look at employment over time?**  **Discuss this with those in your team.**
+
+
+
+**Think of and create a more meaningful representation of employment and try to plot it.**
+
+
+
+**Which economist is correct?**
+
+
+
+The graphic doesn't look as attractive. The `plot` function is part of the base R graphics and is used to make simple graphs. However,the features in the `ggplot2` package allows us to make very attractive graphs. We will use the package extensively in the future. However, we can tidy the above plot with the following code.
+
+```{r fig.width=9, fig.height=6}
+plot(x = longley$Year, y = longley$Employed, xlab = "Year", ylab = "Employed")
+```
+
+**Tidy up the plot you created by adding labels. Feel free to add other features as well.**
+
+
+
+# References
+
+1. J. W. Longley (1967) An appraisal of least-squares programs from the point 
+of view of the user. Journal of the American Statistical Association 62, 819-841.
+
+# Essential details 
+
+## Deadline and submission
+
+This is an in-class **group** assignment. However, each member of the group who worked together in class will submit their in-class assignment at the end of the class time. Submit your work by uploading your zipped RMD and HTML files through D2L. **Please put your name in the zip file's filename!** Although the expectation is to get it done within the class period, if a group needs a little bit of extra time to finish, they can submit the assignment on or before **11 PM on the same day as the class period**. Late work after this deadline will not be accepted except under certain extraordinary circumstances.
+
+## Grading
+
+ICAs are graded for participation and completion. Each team member who was present in class and worked on the ICA should submit their files. To grade the ICAs, the instructional team will pick one submission at random from each group. Thus it is important that there is good intra-group communication and teamwork. Each group should ensure that everyone in the team understood, worked through and completed the assignment.

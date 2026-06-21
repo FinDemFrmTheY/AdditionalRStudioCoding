@@ -1,0 +1,273 @@
+---
+title: "Familarizing with R/RStudio"
+author: "group 9 freddy>"
+date: "Day 3 In-class Assignment"
+output: 
+  html_document:
+    toc: true
+    number_sections: false
+    toc_float: true
+    df_print: paged
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = NA)
+```
+
+# About the assignment.
+
+In this assignment you will learn to bring in a dataset using the url.
+The assignment is in a RMarkdown file and give you a glimpse of working with RMarkdown.
+We will learn how to work with RMarkdown in details in our subsequent class.
+The advantage of a Rmarkdown file is that you can put your narrative along with the code and output in the same file.
+This cannot be done in an .R script without using the `#comment`.
+For this assignment, in the sections where you will need the R code to produce the required results, the blank R code chunks have been inserted.
+Write the R code in those sections as you would have done in the R console.
+Use the green triangle in the top right corner of each chunk to run your code or you can run the code in the console window and insert it in the code chunk thereafter.
+Once all the codes have been inserted, run the file and knit it thereafter.
+Please remember to change the author name to your group number at the beginning of the file.
+The html file is for your reference.
+The knitted html file should be similar to the one provided in D2L but will have the appropriate group number in the author section.
+
+# Information on the `WorldBank` dataset.
+
+This database gives information on different demographics for countries in the world.
+
+```{r, echo=FALSE}
+getwd()
+u <- "http://www.finley-lab.com/files/data/WorldBank.csv"
+WorldBank <- read.csv(u, header = TRUE, stringsAsFactors = FALSE)
+head(WorldBank)
+```
+
+**How many variables are there in the dataset?** Hint: use `ncol`
+
+15 variables
+
+```{r, echo=FALSE}
+
+```
+
+**What are the names of the different variables in the dataset?** "iso2c" "country"\
+[3] "year" "fertility.rate"\
+[5] "life.expectancy" "population"\
+[7] "GDP.per.capita.Current.USD" "X15.to.25.yr.female.literacy" [9] "iso3c" "region"\
+[11] "capital" "longitude"\
+[13] "latitude" "income"\
+[15] "lending"
+
+```{r, echo=FALSE}
+
+```
+
+**Identify the types of the different variables.** Hint: check functions `names`, `str`.
+
+```{r echo=FALSE}
+# what are the types of the different variables? "iso2c"                        "country"  
+str(WorldBank)
+
+```
+
+**What is the timeframe of the database?** Hint: can use the min and max function
+
+```{r}
+min(WorldBank$year)
+max(WorldBank$year)
+```
+
+**What are the dimensions of the dataset?** Hint: use the dim() function.
+
+```{r }
+dim(WorldBank)
+```
+
+**Extract the information for rows 15 of the database.**
+
+```{r}
+WorldBank[15,]
+```
+
+**Extract the information for rows 55:65 of the database.**
+
+```{r}
+WorldBank[55:65,]
+```
+
+## Regions of the World
+
+**List the major demographic areas included in the database:** Hint try using the `unique`
+
+```{r}
+unique(WorldBank$region)
+```
+
+**Form a data frame using the latitude and longitude for one unique region.** Example: Here the latitude and longitude for North America is given below:
+
+```{r echo=FALSE}
+latNA<-unique(WorldBank$latitude[WorldBank$region=="North America"])
+longtNA<-unique(WorldBank$longitude[WorldBank$region=="North America"])
+data.frame(latNA, longtNA)
+
+```
+
+**Select another region and give the latitude and longitude for that region. Please be sure to mention which region was selected.**
+
+```{r}
+latSA<-unique(WorldBank$latitude[WorldBank$region=="South Asia"])
+longtSA<-unique(WorldBank$longitude[WorldBank$region=="South Asia"])
+data.frame(latSA, longtSA)
+```
+
+# Visual analysis of fertility and Life-expectancy data comparing two given years.
+
+```{r}
+
+```
+
+## Create the plots and give the comparison for years 1960 vs 1975.
+
+### Plots
+
+#### Year 1960
+
+The first six rows of the dataframe consisting of the fertility and life expectancy from the `WorldBank` data for the year 1960 is given by:
+
+```{r echo=FALSE}
+# fertility and LifeExpectancy for 1960
+fertility_60 <- WorldBank$fertility.rate[WorldBank$year == 1960]
+
+lifeexp_60 <- WorldBank$life.expectancy[WorldBank$year == 1960]
+head(data.frame(fertility_60,lifeexp_60))
+```
+
+In this section we will plot the data for fertility and life expectancy
+
+The simple plot for fertility vs life expectancy for **1960**.
+
+```{r echo=FALSE}
+#plot
+plot(lifeexp_60, fertility_60)
+```
+
+The enhanced plot of the **1960** data for fertility and life expectancy based on the population size.
+
+```{r echo==FALSE}
+#population and region for 1960
+pop_60 <- WorldBank$population[WorldBank$year == 1960]
+region_60 <- WorldBank$region[WorldBank$year == 1960]
+plot(lifeexp_60, fertility_60, type="n")
+symbols(lifeexp_60, fertility_60, circles =sqrt(pop_60/pi), inches=0.35,fg=1:8, bg=match(region_60, unique(region_60)))
+legend("bottomleft", inset=0.005,
+       unique(region_60), fill=1:8, cex=0.25)
+```
+
+**In the `plot` function above, what does the `type="n"` signify ?** stops the data from being plotted so that when symbols are put on theyre not overlapping with other plots **In the `symbol` function above, what does the `circles` argument do?** circles controls the size of the circle with respect to the population data **In the `symbol` function above, what does the `inches` argument do?** changes the scale of the circle/plotted data **In the `legend` function above, what does the `cex` argument do?** changes size of key
+
+#### Year 1975
+
+The first six rows of the dataframe consisting of the fertility and life expectancy from the `WorldBank` data for the year 1975 is given by:
+
+```{r echo=FALSE}
+fertility_75 <- WorldBank$fertility.rate[WorldBank$year == 1975]
+lifeexp_75 <- WorldBank$life.expectancy[WorldBank$year == 1975]
+head(data.frame(fertility_75,lifeexp_75))
+```
+
+The simple plot for fertility vs life expectancy for **1975**.
+
+```{r echo=FALSE}
+plot(lifeexp_75, fertility_75)
+```
+
+The enhanced plot of the **1975** data for fertility and life expectancy based on the population size.
+
+```{r  echo=FALSE}
+pop_75 <- WorldBank$population[WorldBank$year == 1975]
+region_75 <- WorldBank$region[WorldBank$year == 1975]
+plot(lifeexp_75, fertility_75, type="n")
+symbols(lifeexp_75, fertility_75, circles = sqrt(pop_75/pi), inches=0.35,fg = 1:8,bg=match(region_75, unique(region_75)))
+legend("bottomleft", inset=0.005,
+       unique(region_75), fill=1:8, cex=0.65)
+```
+
+```{r}
+pop_60 <- WorldBank$population[WorldBank$year == 1960]
+region_60 <- WorldBank$region[WorldBank$year == 1960]
+plot(lifeexp_60, fertility_60, type="n")
+symbols(lifeexp_60, fertility_60, circles = sqrt(pop_60/pi), inches=0.35,fg = 1:8,bg=match(region_60, unique(region_60)))
+legend("bottomleft", inset=0.005,
+       unique(region_60), fill=1:8, cex=0.65)
+```
+
+#### Comparison of fertility and life-expectancy data
+
+**Comment on the trend, shift and visible change in densities based on population for the two years (1960 vs 1975).** life expectancy increase, fertlity rates decreased(generally)
+
+**Create the plots (the ones with the differently sized circles) and describe the comparison for years 1965 vs 1980.**
+
+```{r}
+fertility_80 <- WorldBank$fertility.rate[WorldBank$year == 1980]
+lifeexp_80 <- WorldBank$life.expectancy[WorldBank$year == 1980]
+
+fertility_65 <- WorldBank$fertility.rate[WorldBank$year == 1965]
+lifeexp_65 <- WorldBank$life.expectancy[WorldBank$year == 1965]
+
+pop_65 <- WorldBank$population[WorldBank$year == 1965]
+region_65 <- WorldBank$region[WorldBank$year == 1965]
+plot(lifeexp_65, fertility_65, type="n")
+symbols(lifeexp_65, fertility_65, circles = sqrt(pop_65/pi), inches=0.35,fg = 1:8,bg=match(region_65, unique(region_65)))
+legend("bottomleft", inset=0.005,
+       unique(region_65), fill=1:8, cex=0.65)
+
+pop_80 <- WorldBank$population[WorldBank$year == 1980]
+region_80 <- WorldBank$region[WorldBank$year == 1980]
+plot(lifeexp_80, fertility_80, type="n")
+symbols(lifeexp_80, fertility_80, circles = sqrt(pop_80/pi), inches=0.35,fg = 1:8,bg=match(region_80, unique(region_80)))
+legend("bottomleft", inset=0.005,
+       unique(region_80), fill=1:8, cex=0.65)
+```
+
+**Create the plots (the ones with the differently sized circles) and describe the comparison for years 1970 vs 2008.**
+```{r}
+fertility_70 <- WorldBank$fertility.rate[WorldBank$year == 1970]
+lifeexp_70 <- WorldBank$life.expectancy[WorldBank$year == 1970]
+
+fertility_08 <- WorldBank$fertility.rate[WorldBank$year == 2008]
+lifeexp_08 <- WorldBank$life.expectancy[WorldBank$year == 2008]
+
+pop_08 <- WorldBank$population[WorldBank$year == 2008]
+region_08 <- WorldBank$region[WorldBank$year == 2008]
+plot(lifeexp_08, fertility_08, type="n")
+symbols(lifeexp_08, fertility_08, circles = sqrt(pop_08/pi), inches=0.35,fg = 1:8,bg=match(region_08, unique(region_08)))
+legend("bottomleft", inset=0.005,
+       unique(region_08), fill=1:8, cex=0.65)
+
+pop_70 <- WorldBank$population[WorldBank$year == 1970]
+region_70 <- WorldBank$region[WorldBank$year == 1970]
+plot(lifeexp_70, fertility_70, type="n")
+symbols(lifeexp_70, fertility_70, circles = sqrt(pop_70/pi), inches=0.35,fg = 1:8,bg=match(region_70, unique(region_70)))
+legend("bottomleft", inset=0.005,
+       unique(region_70), fill=1:8, cex=0.65)
+```
+
+# Essential details
+all comparison followed the same higher life expectancy and less fertility
+
+## Deadline and submission
+
+This is an in-class **group** assignment.
+However, each member of the group who worked together in class will submit their in-class assignment at the end of the class time.
+Submit your work by uploading your zipped RMD and HTML files through D2L.
+**Please put your name in the zip file's filename!** Although the expectation is to get it done within the class period, if a group needs a little bit of extra time to finish, they can submit the assignment on or before **11 PM on the same day as the class period**.
+Late work after this deadline will not be accepted except under certain extraordinary circumstances.
+
+## Grading
+
+ICAs are graded for participation and completion.
+Each team member who was present in class and worked on the ICA should submit their files.
+To grade the ICAs, the instructional team will pick one submission at random from each group.
+Thus it is important that there is good intra-group communication and teamwork.
+Each group should ensure that everyone in the team understood, worked through and completed the assignment.
